@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141414">
+  <title>Netflix Clone | Movie Explorer</title>
+
+  <link rel="stylesheet" href="Netflix.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+  <script src="Netflix.js" defer></script>
+</head>
+
+<body>
+  <!-- Navigation bar -->
+  <header class="navbar" id="navbar">
+    <a href="#" class="logo" aria-label="Netflix home">NETFLIX</a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#trending">Trending</a>
+      <a href="#top-picks">Top Picks</a>
+      <a href="#action">Action</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchBtn"
+              aria-label="Search movies">⌕</button>
+      <input type="search" id="searchInput"
+             placeholder="Search titles..."
+             aria-label="Search movie titles">
+
+      <button class="profile-btn" aria-label="Your profile">R</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero banner -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="series-label">
+          <span class="n-mark">N</span> ORIGINAL EXPERIENCE
+        </p>
+
+        <h1>THE FINAL<br>FRONTIER</h1>
+
+        <div class="hero-meta">
+          <span class="match">98% Match</span>
+          <span>2026</span>
+          <span class="rating">16+</span>
+          <span>Action • Adventure</span>
+        </div>
+
+        <p class="hero-description">
+          In a world on the edge of tomorrow, one unlikely hero
+          must uncover the truth before the future disappears.
+          Every choice changes everything.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn btn-play" id="heroPlay">
+            <span aria-hidden="true">▶</span> Play
+          </button>
+
+          <button class="btn btn-info" id="moreInfo">
+            <span aria-hidden="true">ⓘ</span> More Info
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-bottom-fade"></div>
+    </section>
+
+    <!-- Movie rows are populated by JavaScript -->
+    <section class="catalog">
+      <div id="movieRows"></div>
+    </section>
+  </main>
+
+  <!-- Trailer modal -->
+  <div class="modal" id="videoModal"
+       role="dialog" aria-modal="true"
+       aria-label="Movie trailer" aria-hidden="true">
+
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal"
+              aria-label="Close trailer">✕</button>
+
+      <div class="video-container">
+        <iframe
+          id="videoFrame"
+          src=""
+          title="Movie trailer"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="modal-details">
+        <h2 id="modalTitle">Movie Trailer</h2>
+        <p id="modalDescription">
+          Enjoy the trailer. Press Escape to close this window.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessible live message for search -->
+  <p class="sr-only" id="searchStatus" aria-live="polite"></p>
+
+  <footer class="footer">
+    <p>Netflix-inspired demo project • Built with HTML, CSS & JavaScript</p>
+    <p>This is a fan-made learning project, not an official Netflix website.</p>
+  </footer>
+</body>
+</html>
